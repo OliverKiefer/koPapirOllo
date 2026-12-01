@@ -4,12 +4,26 @@ const usernamePattern=/^[a-zA-Z][a-zA-Z0-9_]{7,19}$/;
 const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 let userName="";
 
-function login() {
+
+let users=[
+    userAdmin()={
+        name: "superadmin",
+        email: "superadmin@admin.hu",
+        winnerNumber: 0
+    }
+
+]
+function dataStoreing(){
+    let registeredUsername=document.getElementById("username").value.trim();
+    let registeredEmail=documnet.getElementById("email").value.trim();
+    
+}
+function register() {
     let username=document.getElementById("username").value.trim();
     let email=document.getElementById("email").value.trim();
     if(username.match(usernamePattern) && email.match(emailPattern)) {
         userName = username;
-        document.getElementById("approved").innerText = "Sikeres bejelentkezés! Üdv, " + userName;
+        document.getElementById("approved").innerText = "Sikeres regisztráció! Üdv, " + userName;
         document.getElementById("login").style.display="none"
     }
     else {
