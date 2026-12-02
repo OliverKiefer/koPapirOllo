@@ -4,31 +4,55 @@ const usernamePattern=/^[a-zA-Z][a-zA-Z0-9_]{7,19}$/;
 const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 let userName="";
 
-
-let users=[
-    userAdmin()={
+let users = [
+    {
         name: "superadmin",
         email: "superadmin@admin.hu",
-        winnerNumber: 0
+        nyeresSzam: 0
+    }
+];
+
+function login(){;
+    let username=document.getElementById("loginUsername").value.trim();
+    let email=document.getElementById("loginEmail").value.trim();
+    if(!username.match(usernamePattern) || !email.match(emailPattern)){
+        document.getElementById("loginApproved").innerText="Hibás felhasználónév vagy email cím!";
+        return;
+    }
+    else if(user.name.toLowerCase()===username.toLowerCase() && user.email.toLowerCase()===email.toLowerCase()){
+        document.getElementById("loginApproved").innerText="Sikeres bejelentkezés! Üdv, "+username;
+        userName=username;
+    }
+}
+
+function register() {
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const approved = document.getElementById("approved");
+
+    if (!username.match(usernamePattern) || !email.match(emailPattern)) {
+        approved.innerText = "Hibás felhasználónév vagy email cím!";
+        return;
     }
 
-]
-function dataStoreing(){
-    let registeredUsername=document.getElementById("username").value.trim();
-    let registeredEmail=documnet.getElementById("email").value.trim();
-    
-}
-function register() {
-    let username=document.getElementById("username").value.trim();
-    let email=document.getElementById("email").value.trim();
-    if(username.match(usernamePattern) && email.match(emailPattern)) {
-        userName = username;
-        document.getElementById("approved").innerText = "Sikeres regisztráció! Üdv, " + userName;
-        document.getElementById("login").style.display="none"
+    const alreadyRegistered = users.some(user =>
+        user.name.toLowerCase() === username.toLowerCase() ||
+        user.email.toLowerCase() === email.toLowerCase()
+    );
+
+    if (alreadyRegistered) {
+        approved.innerText = "Ez a név vagy email cím már regisztrálva van!";
+        return;
     }
-    else {
-        document.getElementById("approved").innerText = "Hibás felhasználónév vagy email cím!";
-    }
+
+    users.push({
+        name: username,
+        email: email,
+        nyeresSzam: 0
+    });
+    userName = username;
+    approved.innerText = "Sikeres regisztráció! Üdv, " + userName;
+    document.getElementById("login").style.display = "none";
 }
 function jatek(playerChoice) {
     if (playerScore < 10 && computerScore < 10) {
@@ -85,6 +109,13 @@ function jatek(playerChoice) {
             let result = document.getElementById("result")
             result.innerText = "Eredmény: Te Nyertél!"
             playerPoint.innerText = playerScore.toString();
+            if (playerScore === 10) {
+                const currentUser = users.find(user => user.name === userName);
+                if (currentUser) {
+                    currentUser.nyeresSzam++;
+                }
+                document.getElementById("final").innerText = `Nyertél, ${userName}!`;
+            }
         }
         else if (playerChoice == computerChoice) {
             let result = document.getElementById("result")
