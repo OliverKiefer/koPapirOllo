@@ -52,7 +52,7 @@ body{
     margin: 4px 2px;
     border-radius: 12px;
 }
-.loginButton{
+.loginButton, .registerButton{
     background-color: rgb(67, 175, 67);
     color: white;
     border: none;
@@ -65,3 +65,4 @@ body{
     cursor: pointer;
     border-radius: 12px;
 }
+
