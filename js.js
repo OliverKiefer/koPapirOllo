@@ -12,135 +12,145 @@ let users = [
     }
 ];
 function jatek(playerChoice) {
+    if (!userName) {
+        document.getElementById("result").innerText = "Előbb jelentkezz be vagy regisztrálj!";
+        return;
+    }
+
     if (playerScore < 10 && computerScore < 10) {
-        if (userName)
-            if (playerChoice == "ko") {
-                let rockChoosen = document.getElementById("rock")
-                let paperChoosen = document.getElementById("paper")
-                let scissorsChoosen = document.getElementById("scissors")
-                rockChoosen.style.border = "3px solid red"
-                paperChoosen.style.border = "none"
-                scissorsChoosen.style.border = "none"
-            }
-            else if (playerChoice == "papir") {
-                let rockChoosen = document.getElementById("rock")
-                let paperChoosen = document.getElementById("paper")
-                let scissorsChoosen = document.getElementById("scissors")
-                paperChoosen.style.border = "3px solid red"
-                rockChoosen.style.border = "none"
-                scissorsChoosen.style.border = "none"
-            }
-            else if (playerChoice == "ollo") {
-                let rockChoosen = document.getElementById("rock")
-                let paperChoosen = document.getElementById("paper")
-                let scissorsChoosen = document.getElementById("scissors")
-                scissorsChoosen.style.border = "3px solid red"
-                rockChoosen.style.border = "none"
-                paperChoosen.style.border = "none"
-            }
+        let rockChoosen = document.getElementById("rock");
+        let paperChoosen = document.getElementById("paper");
+        let scissorsChoosen = document.getElementById("scissors");
 
-
-        let choices = ["ko", "papir", "ollo"]
-        let random = Math.floor(Math.random() * 3)
-
-        let computerChoice = choices[random]
-
-        document.getElementById("computerChoiceImg").src = `img/${computerChoice}.png`
-
-        if ((playerChoice == "ko" && computerChoice == "papir")
-            || (playerChoice == "papir" && computerChoice == "ollo")
-            || (playerChoice == "ollo" && computerChoice == "ko")
-        ) {
-            computerScore++
-            let computerPoint = document.getElementById("computer-score")
-            let result = document.getElementById("result")
-            computerPoint.innerText = computerScore.toString();
-            result.innerText = "Eredmény: A Számítógép Nyert!"
+        if (playerChoice === "ko") {
+            rockChoosen.style.border = "3px solid red";
+            paperChoosen.style.border = "none";
+            scissorsChoosen.style.border = "none";
+        } else if (playerChoice === "papir") {
+            paperChoosen.style.border = "3px solid red";
+            rockChoosen.style.border = "none";
+            scissorsChoosen.style.border = "none";
+        } else if (playerChoice === "ollo") {
+            scissorsChoosen.style.border = "3px solid red";
+            rockChoosen.style.border = "none";
+            paperChoosen.style.border = "none";
         }
-        else if ((playerChoice == "ko" && computerChoice == "ollo")
-            || (playerChoice == "papir" && computerChoice == "ko")
-            || (playerChoice == "ollo" && computerChoice == "papir")
+
+        let choices = ["ko", "papir", "ollo"];
+        let random = Math.floor(Math.random() * 3);
+        let computerChoice = choices[random];
+
+        document.getElementById("computerChoiceImg").src = `img/${computerChoice}.png`;
+
+        //Szamitogep nyer
+        if (
+            (playerChoice === "ko" && computerChoice === "papir") ||
+            (playerChoice === "papir" && computerChoice === "ollo") ||
+            (playerChoice === "ollo" && computerChoice === "ko")
         ) {
-            playerScore++
-            let playerPoint = document.getElementById("player-score")
-            let result = document.getElementById("result")
-            result.innerText = "Eredmény: Te Nyertél!"
-            playerPoint.innerText = playerScore.toString();
+            computerScore++;
+            document.getElementById("computer-score").innerText = computerScore.toString();
+            document.getElementById("result").innerText = "Eredmény: A Számítógép Nyert!";
+
+            if (computerScore === 10) {
+                document.getElementById("final").innerText = "A számítógép nyert!";
+            }
+        }
+        //En nyerek
+         else if (
+            (playerChoice === "ko" && computerChoice === "ollo") ||
+            (playerChoice === "papir" && computerChoice === "ko") ||
+            (playerChoice === "ollo" && computerChoice === "papir")
+        ) {
+            playerScore++;
+            document.getElementById("player-score").innerText = playerScore.toString();
+            document.getElementById("result").innerText = 'Eredmény: Nyertél, ' + userName;
+
             if (playerScore === 10) {
-                const currentUser = users.find(user => user.name === userName);
+                const currentUser = felhasznalok.find(
+                    user => user.name.toLowerCase() === userName.toLowerCase()
+                );
                 if (currentUser) {
                     currentUser.nyeresSzam++;
                 }
                 document.getElementById("final").innerText = `Nyertél, ${userName}!`;
             }
         }
-        else if (playerChoice == computerChoice) {
-            let result = document.getElementById("result")
-            result.innerText = "Eredmény: Döntetlen"
-
+        //dontetlen
+         else {
+            document.getElementById("result").innerText = "Eredmény: Döntetlen";
         }
-    }
-    else if (playerScore == 10) {
-        let finalWinner = document.getElementById("final")
-        finalWinner.innerText = `Nyertél, ${userName}!`
-    }
-    else if (computerScore == 10) {
-        let finalWinner = document.getElementById("final")
-        finalWinner.innerText = "A számítógép nyert"
     }
 }
 function login() {
     let username = document.getElementById("loginUsername").value.trim();
     let email = document.getElementById("loginEmail").value.trim();
-    try {
-        if (user.name.toLowerCase() === username.toLowerCase() && user.email.toLowerCase() === email.toLowerCase() || user.name.toLowerCase() == "superadmin" && user.email.toLowerCase() === "superadmin@admin.hu") {
-            document.getElementById("loginApproved").innerText = "Sikeres bejelentkezés! Üdv, " + username;
-            userName = username;
-        }
-    }
-    catch (error) {
-        throw new Error("Hibás felhasználónév vagy email cím!");
-
-    }
-    if (!username.match(usernamePattern) || !email.match(emailPattern)) {
-        document.getElementById("loginApproved").innerText = "Hibás felhasználónév vagy email cím!";
+    let loginApproved = document.getElementById("loginApproved");
+ 
+    if (!usernamePattern.test(username) || !emailPattern.test(email)) {
+        loginApproved.innerText = "Hibás formátumú felhasználónév vagy email cím!";
         return;
+    }
+ 
+    let foundUser = felhasznalok.find(
+        user =>
+            user.name.toLowerCase() === username.toLowerCase() &&
+            user.email.toLowerCase() === email.toLowerCase()
+    );
+ 
+    if (foundUser) {
+        userName = foundUser.name;
+        loginApproved.innerText = "Sikeres bejelentkezés! Üdv, " + userName;
+    } else {
+        loginApproved.innerText = "Hibás felhasználónév vagy email cím! (Nincs ilyen regisztrált fiók)";
     }
 }
 
-    function register() {
-        const username = document.getElementById("registerUsername").value.trim();
-        const email = document.getElementById("registerEmail").value.trim();
-        const registerApproved = document.getElementById("registerApproved");
-
-        try {
-
-        }
-        catch (error) {
-            registerApproved.innerText = "Hibás felhasználónév vagy email cím!";
-        }
-
-        let alreadyRegistered = users.some(user =>
+function register() {
+    let username = document.getElementById("registerUsername").value.trim();
+    let email = document.getElementById("registerEmail").value.trim();
+    let registerApproved = document.getElementById("registerApproved");
+ 
+    if (!usernamePattern.test(username) || !emailPattern.test(email)) {
+        registerApproved.innerText = "Hibás felhasználónév vagy email cím formátum!";
+        return;
+    }
+ 
+    let alreadyRegistered = felhasznalok.some(
+        user =>
             user.name.toLowerCase() === username.toLowerCase() ||
             user.email.toLowerCase() === email.toLowerCase()
-        );
-
-        if (alreadyRegistered === true) {
-            registerApproved.innerText = "Ez a név vagy email cím már regisztrálva van!";
-            return;
-        }
-
-        users.push({
-            name: username,
-            email: email,
-            nyeresSzam: 0
-        });
-        userName = username;
-        registerApproved.innerText = "Sikeres regisztráció! Üdv, " + userName;
-        document.getElementById("login").style.display = "none";
+    );
+ 
+    if (alreadyRegistered) {
+        registerApproved.innerText = "Ez a név vagy email cím már regisztrálva van!";
+        return;
     }
-
-
-    function resetGame() {
-        window.location.reload();
+ 
+    felhasznalok.push({
+        name: username,
+        email: email,
+        nyeresSzam: 0
+    });
+ 
+    userName = username;
+    registerApproved.innerText = "Sikeres regisztráció! Üdv, " + userName;
+ 
+    let loginSection = document.getElementById("login");
+    if (loginSection) {
+        loginSection.style.display = "none";
     }
+}
+
+
+function resetGame() {
+    playerScore = 0;
+    computerScore = 0;
+    document.getElementById("player-score").innerText = "0";
+    document.getElementById("computer-score").innerText = "0";
+    document.getElementById("result").innerText = "";
+    document.getElementById("final").innerText = "";
+    document.getElementById("rock").style.border = "none";
+    document.getElementById("paper").style.border = "none";
+    document.getElementById("scissors").style.border = "none";
+}

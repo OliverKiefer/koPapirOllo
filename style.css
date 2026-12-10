@@ -39,7 +39,7 @@ body{
     cursor: pointer;
     border-radius: 12px;
 }
-.username, .email{
+.username, .email, .registerUsername, .registerEmail{
     font-size: 20px;
     background-color: rgb(67, 175, 67);
     color: white;
