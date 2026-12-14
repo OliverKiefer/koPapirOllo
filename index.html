@@ -8,7 +8,7 @@
 </head>
 <body>
     <div class="container">
-        <form class="login auth-form" id="loginForm" onsubmit="login()">
+        <form class="login auth-form" id="loginForm" onsubmit="login(event); return false;">
             <h2>Bejelentkezés</h2>
             <input type="text" id="loginUsername" name="loginUsername" class="username" placeholder="Felhasználónév">
             <br>
@@ -18,7 +18,7 @@
             <p id="loginApproved" class="approved"></p>
         </form>
 
-        <form class="login auth-form" id="registerForm" onsubmit="register();">
+        <form class="login auth-form" id="registerForm" onsubmit="register(event); return false;">
             <h2>Regisztráció</h2>
             <input type="text" id="registerUsername" name="username" class="registerUsername" placeholder="Add meg a neved">
             <br>

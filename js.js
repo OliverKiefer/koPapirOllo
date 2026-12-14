@@ -67,7 +67,7 @@ function jatek(playerChoice) {
             document.getElementById("result").innerText = 'Eredmény: Nyertél, ' + userName;
 
             if (playerScore === 10) {
-                const currentUser = felhasznalok.find(
+                const currentUser = users.find(
                     user => user.name.toLowerCase() === userName.toLowerCase()
                 );
                 if (currentUser) {
@@ -82,7 +82,11 @@ function jatek(playerChoice) {
         }
     }
 }
-function login() {
+function login(event) {
+    if (event) {
+        event.preventDefault();
+    }
+
     let username = document.getElementById("loginUsername").value.trim();
     let email = document.getElementById("loginEmail").value.trim();
     let loginApproved = document.getElementById("loginApproved");
@@ -92,7 +96,7 @@ function login() {
         return;
     }
  
-    let foundUser = felhasznalok.find(
+    let foundUser = users.find(
         user =>
             user.name.toLowerCase() === username.toLowerCase() &&
             user.email.toLowerCase() === email.toLowerCase()
@@ -106,7 +110,11 @@ function login() {
     }
 }
 
-function register() {
+function register(event) {
+    if (event) {
+        event.preventDefault();
+    }
+
     let username = document.getElementById("registerUsername").value.trim();
     let email = document.getElementById("registerEmail").value.trim();
     let registerApproved = document.getElementById("registerApproved");
@@ -116,7 +124,7 @@ function register() {
         return;
     }
  
-    let alreadyRegistered = felhasznalok.some(
+    let alreadyRegistered = users.some(
         user =>
             user.name.toLowerCase() === username.toLowerCase() ||
             user.email.toLowerCase() === email.toLowerCase()
@@ -127,7 +135,7 @@ function register() {
         return;
     }
  
-    felhasznalok.push({
+    users.push({
         name: username,
         email: email,
         nyeresSzam: 0
